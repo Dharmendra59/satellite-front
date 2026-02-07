@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Space theme colors */
+    --background: 220 30% 5%;
+    --foreground: 180 100% 90%;
+
+    --card: 220 40% 8%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 220 40% 8%;
+    --popover-foreground: 180 100% 90%;
+
+    --primary: 160 100% 50%;
+    --primary-foreground: 220 30% 5%;
+
+    --secondary: 195 100% 45%;
+    --secondary-foreground: 220 30% 5%;
+
+    --muted: 220 30% 15%;
+    --muted-foreground: 180 20% 60%;
+
+    --accent: 45 100% 60%;
+    --accent-foreground: 220 30% 5%;
+
+    --destructive: 345 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 100% 30%;
+    --input: 220 30% 15%;
+    --ring: 160 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom neon colors */
+    --neon-green: 160 100% 50%;
+    --neon-red: 345 100% 60%;
+    --neon-yellow: 45 100% 60%;
+    --neon-cyan: 195 100% 50%;
+    --neon-orange: 25 100% 55%;
+
+    /* Glow effects */
+    --glow-green: 0 0 20px hsl(160 100% 50% / 0.5);
+    --glow-red: 0 0 20px hsl(345 100% 60% / 0.5);
+    --glow-cyan: 0 0 20px hsl(195 100% 50% / 0.5);
+
+    /* Panel styles */
+    --panel-bg: linear-gradient(135deg, hsl(220 40% 8% / 0.9), hsl(220 30% 5% / 0.95));
+    --panel-border: hsl(180 100% 30% / 0.3);
+    --panel-glow: 0 0 30px hsl(195 100% 50% / 0.1);
+
+    /* Grid */
+    --grid-color: hsl(180 100% 30% / 0.1);
+  }
+
+  .dark {
+    --background: 220 30% 5%;
+    --foreground: 180 100% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    font-family: 'Share Tech Mono', monospace;
+    background: radial-gradient(ellipse at center, hsl(220 40% 10%) 0%, hsl(220 30% 3%) 100%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  /* Panel glassmorphism */
+  .panel {
+    @apply relative rounded-lg;
+    background: linear-gradient(135deg, hsl(220 40% 8% / 0.9), hsl(220 30% 5% / 0.95));
+    border: 1px solid hsl(180 100% 30% / 0.3);
+    box-shadow: 
+      0 0 30px hsl(195 100% 50% / 0.1),
+      inset 0 1px 0 hsl(180 100% 50% / 0.1);
+    backdrop-filter: blur(10px);
+  }
+
+  .panel-header {
+    @apply px-4 py-2 border-b font-bold uppercase tracking-wider text-sm;
+    font-family: 'Orbitron', sans-serif;
+    border-color: hsl(180 100% 30% / 0.3);
+    background: linear-gradient(90deg, hsl(180 100% 30% / 0.1), transparent);
+  }
+
+  .panel-alert {
+    border: 1px solid hsl(345 100% 60% / 0.5);
+    box-shadow: 
+      0 0 40px hsl(345 100% 60% / 0.2),
+      inset 0 0 20px hsl(345 100% 60% / 0.1);
+  }
+
+  .panel-alert .panel-header {
+    background: linear-gradient(90deg, hsl(345 100% 60% / 0.3), hsl(345 100% 60% / 0.1));
+    border-color: hsl(345 100% 60% / 0.5);
+  }
+
+  /* Neon text effects */
+  .neon-green {
+    color: hsl(160 100% 50%);
+    text-shadow: 0 0 10px hsl(160 100% 50% / 0.8);
+  }
+
+  .neon-red {
+    color: hsl(345 100% 60%);
+    text-shadow: 0 0 10px hsl(345 100% 60% / 0.8);
+  }
+
+  .neon-yellow {
+    color: hsl(45 100% 60%);
+    text-shadow: 0 0 10px hsl(45 100% 60% / 0.8);
+  }
+
+  .neon-cyan {
+    color: hsl(195 100% 50%);
+    text-shadow: 0 0 10px hsl(195 100% 50% / 0.8);
+  }
+
+  .neon-orange {
+    color: hsl(25 100% 55%);
+    text-shadow: 0 0 10px hsl(25 100% 55% / 0.8);
+  }
+
+  /* Grid overlay */
+  .grid-overlay {
+    background-image: 
+      linear-gradient(hsl(180 100% 30% / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(180 100% 30% / 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Scan line effect */
+  .scanlines {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(180 100% 50% / 0.02) 2px,
+      hsl(180 100% 50% / 0.02) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Blinking animation */
+  .blink {
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  .blink-fast {
+    animation: blink 0.5s ease-in-out infinite;
+  }
+
+  /* Pulse glow */
+  .pulse-glow-red {
+    animation: pulseGlowRed 2s ease-in-out infinite;
+  }
+
+  .pulse-glow-green {
+    animation: pulseGlowGreen 2s ease-in-out infinite;
+  }
+
+  /* Radar sweep */
+  .radar-sweep {
+    animation: radarSweep 4s linear infinite;
+  }
+
+  /* Orbit animation */
+  .orbit-path {
+    animation: orbitGlow 3s ease-in-out infinite;
+  }
+
+  /* Status indicators */
+  .status-high {
+    @apply bg-destructive/20 border-destructive text-destructive;
+  }
+
+  .status-medium {
+    @apply bg-accent/20 border-accent text-accent;
+  }
+
+  .status-low {
+    @apply bg-primary/20 border-primary text-primary;
+  }
+
+  /* Data value styling */
+  .data-value {
+    font-family: 'Orbitron', sans-serif;
+    @apply font-bold;
+  }
+
+  .data-label {
+    @apply text-muted-foreground text-xs uppercase tracking-wider;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .box-glow-green {
+    box-shadow: 0 0 20px hsl(160 100% 50% / 0.3), inset 0 0 10px hsl(160 100% 50% / 0.1);
+  }
+
+  .box-glow-red {
+    box-shadow: 0 0 20px hsl(345 100% 60% / 0.3), inset 0 0 10px hsl(345 100% 60% / 0.1);
+  }
+
+  .box-glow-cyan {
+    box-shadow: 0 0 20px hsl(195 100% 50% / 0.3), inset 0 0 10px hsl(195 100% 50% / 0.1);
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes pulseGlowRed {
+  0%, 100% { 
+    box-shadow: 0 0 20px hsl(345 100% 60% / 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px hsl(345 100% 60% / 0.6);
+  }
+}
+
+@keyframes pulseGlowGreen {
+  0%, 100% { 
+    box-shadow: 0 0 20px hsl(160 100% 50% / 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px hsl(160 100% 50% / 0.6);
+  }
+}
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitGlow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 3px hsl(160 100% 50% / 0.5));
+  }
+  50% { 
+    filter: drop-shadow(0 0 8px hsl(160 100% 50% / 0.8));
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes dataFlicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  95% { opacity: 0.9; }
+  96% { opacity: 1; }
+}
